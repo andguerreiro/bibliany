@@ -1,28 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Bibliany - Pesquise Livros Digitais e Audiolivros em Bibliotecas Públicas</title>
-<meta name="description" content="Pesquise livros digitais, e-books e audiolivros em bibliotecas públicas digitais como MEC Livros, BibliON, Biblioteca do Senado, FUNAG e UFRJ.">
-<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0f4c45">
+
+<title>Bibliany: Livros Digitais e Audiolivros em Bibliotecas Públicas</title>
+<meta name="description" content="Pesquise e-books, livros digitais e audiolivros em bibliotecas públicas como MEC Livros, BibliON, Biblioteca do Senado, FUNAG e UFRJ. Grátis e sem cadastro.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="André Guerreiro">
 <link rel="canonical" href="https://bibliany.pages.dev/">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bibliany">
-<meta property="og:title" content="Bibliany - Livros Digitais e Audiolivros em Bibliotecas Públicas">
+<meta property="og:title" content="Bibliany: Livros Digitais e Audiolivros em Bibliotecas Públicas">
 <meta property="og:description" content="Busque e-books, livros digitais e audiolivros em bibliotecas públicas digitais selecionadas.">
 <meta property="og:url" content="https://bibliany.pages.dev/">
 <meta property="og:image" content="https://bibliany.pages.dev/logo.png">
 <meta property="og:image:alt" content="Logotipo do Bibliany">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bibliany - Bibliotecas Públicas Digitais">
+<meta name="twitter:title" content="Bibliany: Bibliotecas Públicas Digitais">
 <meta name="twitter:description" content="Pesquise livros digitais e audiolivros em bibliotecas públicas.">
 <meta name="twitter:image" content="https://bibliany.pages.dev/logo.png">
 
@@ -35,18 +38,58 @@
       "@type": "WebSite",
       "@id": "https://bibliany.pages.dev/#website",
       "name": "Bibliany",
+      "alternateName": "Bibliany - Pesquisa em Bibliotecas Públicas Digitais",
       "url": "https://bibliany.pages.dev/",
       "description": "Pesquise livros digitais e audiolivros em bibliotecas públicas.",
       "inLanguage": "pt-BR"
     },
     {
       "@type": "WebApplication",
+      "@id": "https://bibliany.pages.dev/#app",
       "name": "Bibliany",
       "url": "https://bibliany.pages.dev/",
+      "description": "Ferramenta gratuita para pesquisar e-books, livros digitais e audiolivros em MEC Livros, BibliON, Biblioteca do Senado, Biblioteca da FUNAG e Biblioteca UFRJ.",
       "applicationCategory": "ReferenceApplication",
-      "operatingSystem": "Any",
+      "operatingSystem": "Qualquer (navegador web)",
+      "browserRequirements": "Requer JavaScript",
       "inLanguage": "pt-BR",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "image": "https://bibliany.pages.dev/logo.png",
+      "isPartOf": { "@id": "https://bibliany.pages.dev/#website" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como pesquisar livros digitais e audiolivros no Bibliany?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Informe o título, o autor ou o tema, escolha a biblioteca e clique em Buscar. A pesquisa abre em uma nova aba, já com o termo preenchido, diretamente no site da biblioteca escolhida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Em quais bibliotecas o Bibliany pesquisa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MEC Livros, BibliON, Biblioteca do Senado, Biblioteca da FUNAG e Biblioteca UFRJ, com e-books, obras acadêmicas, documentos históricos e audiolivros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Bibliany hospeda os livros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O Bibliany é gratuito e apenas abre a busca no site da biblioteca. O acervo, a leitura e as regras de acesso ou empréstimo são de cada biblioteca."
+          }
+        }
+      ]
     }
   ]
 }
@@ -129,6 +172,15 @@ header h1 {
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
+}
+
+header h1 .h1-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--hero-muted);
 }
 
 header p {
@@ -269,7 +321,7 @@ legend {
 
 .btn-ghost:hover { color: var(--text); }
 
-/* SEO context block */
+/* FAQ */
 .info-section {
   max-width: 760px;
   margin: 36px auto 0;
@@ -285,9 +337,14 @@ legend {
   margin-bottom: 8px;
 }
 
-.info-section p + p {
-  margin-top: 10px;
+.info-section h3 {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
 }
+
+.info-section h3 + p { margin-top: 4px; }
 
 /* Footer */
 .rodape {
@@ -322,17 +379,17 @@ legend {
 <body>
 <header>
   <div class="hero-inner">
-    <img src="logo.png" alt="Bibliany" width="112" height="112">
+    <img src="logo.png" alt="Logotipo do Bibliany" width="112" height="112" fetchpriority="high">
     <div>
-      <h1>Bibliany</h1>
-      <p>Pesquise livros digitais e audiolivros em bibliotecas públicas</p>
+      <h1>Bibliany <span class="h1-sub">Livros digitais e audiolivros</span></h1>
+      <p>Pesquise em bibliotecas públicas digitais selecionadas.</p>
     </div>
   </div>
 </header>
 
 <main>
   <div class="search-card">
-    <form name="searchform" onsubmit="return dosearch();">
+    <form name="searchform" role="search" onsubmit="return dosearch();">
       <label class="field-label" for="searchterms">Título ou autor</label>
       <div class="search-row">
         <input type="search" id="searchterms" name="searchterms" placeholder="Ex.: Dom Casmurro, Machado de Assis" autofocus autocomplete="off">
@@ -357,10 +414,17 @@ legend {
     </form>
   </div>
 
-  <section class="info-section" aria-labelledby="sobre-bibliany">
-    <h2 id="sobre-bibliany">Como encontrar livros digitais e audiolivros no Bibliany</h2>
-    <p>Informe o título, autor ou tema para pesquisar acervos públicos digitais diretamente em bibliotecas como MEC Livros, BibliON, Biblioteca do Senado, Biblioteca da FUNAG e Biblioteca UFRJ.</p>
-    <p>É uma forma rápida de localizar e-books, obras acadêmicas, documentos históricos e audiolivros disponíveis para leitura ou empréstimo digital.</p>
+  <section class="info-section" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+
+    <h3>Como pesquisar livros digitais e audiolivros no Bibliany?</h3>
+    <p>Informe o título, o autor ou o tema, escolha a biblioteca e clique em Buscar. A pesquisa abre em uma nova aba, já com o termo preenchido, diretamente no site da biblioteca escolhida.</p>
+
+    <h3>Em quais bibliotecas o Bibliany pesquisa?</h3>
+    <p>MEC Livros, BibliON, Biblioteca do Senado, Biblioteca da FUNAG e Biblioteca UFRJ, com e-books, obras acadêmicas, documentos históricos e audiolivros.</p>
+
+    <h3>O Bibliany hospeda os livros?</h3>
+    <p>Não. O Bibliany é gratuito e apenas abre a busca no site da biblioteca. O acervo, a leitura e as regras de acesso ou empréstimo são de cada biblioteca.</p>
   </section>
 </main>
 
